@@ -1,5 +1,6 @@
 package vehicules;
 
+import java.util.Objects;
 public class Vehicule {
     private String immatriculation;
     private String marque;
@@ -25,10 +26,10 @@ public class Vehicule {
             this.immatriculation = immatriculation;
             this.marque = marque;
             this.modele = modele;
-            this.kilometrage = kilometrage;
-            this.tarifJournalier = tarifJournalier;
+            setKilometrage(kilometrage);
+            setTarifJournalier(tarifJournalier);
             this.disponible = disponible;
-        compteurVehicules++;
+            compteurVehicules++;
     }
 
 
@@ -44,14 +45,18 @@ public class Vehicule {
     }
 
     public void rouler(int km){
-            this.kilometrage = kilometrage + km;
+        if (km < 0) {
+            System.out.println("ERREUR : km négatif");
+            return;
+        }
+        this.kilometrage += km;
 
     }
 
     public void afficherinfos(){
        System.out.println("Vehicule"+"{"+"immatriculation = "+immatriculation+","+" marque = "+marque+","+" modele = "+modele+","+" km = "+kilometrage+","+" tarif = "+tarifJournalier+","+" disponible = "+disponible+"}");
     }
-
+    //Getters
     public String getImmatriculation(){
         return immatriculation;
     }
@@ -71,6 +76,7 @@ public class Vehicule {
         return disponible;
     }
 
+    //Setters
     public void setMarque(String marque) {
         if (marque != null && !marque.isEmpty())
             this.marque = marque;
@@ -82,17 +88,18 @@ public class Vehicule {
     }
 
     public void setKilometrage(int kilometrage) {
-        if (kilometrage < 0 )
+        if (kilometrage < 0 ) {
             System.out.println("ERREUR : le kilometrage est en négatif ");
-
-        this.kilometrage = kilometrage;
+            return;
+        }this.kilometrage = kilometrage;
     }
 
+
     public void setTarifJournalier(double tarifJournalier) {
-        if (tarifJournalier < 0)
+        if (tarifJournalier < 0) {
             System.out.println("ERREUR : le tarif est en négatif ");
 
-        this.tarifJournalier = tarifJournalier;
+        }this.tarifJournalier = tarifJournalier;
     }
 
     public void setDisponible(boolean disponible) {
@@ -115,8 +122,14 @@ public class Vehicule {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Vehicule autre = (Vehicule) obj;
-        return this.immatriculation.equals(autre.immatriculation);
+        return Objects.equals(this.immatriculation, autre.immatriculation);
     }
+    @Override
+    public int hashCode() {
+        return Objects.hash(immatriculation);
+    }
+
+
 
 }
 
