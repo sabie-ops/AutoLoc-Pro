@@ -1,7 +1,10 @@
 package vehicules;
 
+import interfaces.Assurable;
+import interfaces.Reservable;
+
 import java.util.Objects;
-public class Vehicule {
+public abstract class Vehicule implements Assurable {
     protected String immatriculation;
     protected String marque;
     protected String modele;
@@ -10,6 +13,16 @@ public class Vehicule {
     private boolean disponible;
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
+    private double franchise;
+
+    public abstract double calculerTarifLocation(int nbJours);
+
+    public abstract String getCategorie();
+
+    protected void journaliser(String action){
+        System.out.println("[log] " + getCategorie() + " " + immatriculation + " : " + action );
+
+    }
 
 
     public Vehicule(){
@@ -129,6 +142,22 @@ public class Vehicule {
     public int hashCode() {
         return Objects.hash(immatriculation);
     }
+
+    public double TAUX_BASE_ASSURANCE = 0.03;
+
+    public double calculerPrimeAssurance(){
+        return TAUX_BASE_ASSURANCE * tarifJournalier;
+    }
+
+    public void souscrireAssurance(double montantFranchise){
+        this.franchise = montantFranchise;
+    }
+
+    public boolean estAssure(){
+        return true;
+    }
+
+
 }
 
 

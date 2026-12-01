@@ -14,6 +14,14 @@ public class Voiture extends Vehicule {
         this.typeCarburant = typeCarburant;
     }
 
+    public double calculerTarifLocation(int nbJours){
+        return 0.0;
+    }
+
+    public String getCategorie(){
+        return "voiture";
+    }
+
     // ---------- Getters ----------
     public int getNombrePlaces() { return nombrePlaces; }
     public String getTypeCarburant() { return typeCarburant; }

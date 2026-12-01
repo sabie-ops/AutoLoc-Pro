@@ -8,6 +8,14 @@ public class Moto extends Vehicule {
         this.cylindree = cylindree;
     }
 
+    public double calculerTarifLocation(int nbJours){
+        return 0.0;
+    }
+
+    public String getCategorie(){
+        return "moto";
+    }
+
     public int getCylindree() { return cylindree; }
 
     public void setCylindree(int cylindree) {

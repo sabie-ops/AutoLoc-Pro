@@ -11,6 +11,14 @@ public class Utilitaire extends Vehicule {
         this.capaciteCharge = capaciteCharge;
     }
 
+    public double calculerTarifLocation(int nbJours){
+        return 0.0;
+    }
+
+    public String getCategorie(){
+        return null;
+    }
+
     public double getVolumeChargement() { return volumeChargement; }
     public double getCapaciteCharge() { return capaciteCharge; }
 
