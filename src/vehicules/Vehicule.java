@@ -11,6 +11,7 @@ public class Vehicule {
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
 
+
     public Vehicule(){
        this.immatriculation = "N/A";
        this.marque = "N/A";
@@ -28,7 +29,7 @@ public class Vehicule {
             this.modele = modele;
             this.kilometrage =kilometrage;
             this.tarifJournalier=tarifJournalier;
-            this.disponible = disponible;
+            this.disponible =  disponible;
             compteurVehicules++;
     }
 
