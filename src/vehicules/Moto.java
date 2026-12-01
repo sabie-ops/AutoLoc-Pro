@@ -1,11 +1,11 @@
 package vehicules;
 
 public class Moto extends Vehicule {
-    private int cylindree; // en cm3
+    private int cylindree;
 
     public Moto(String immat, String marque, String modele, double tarif, int cylindree) {
         super(immat, marque, modele, 0, tarif, true); // appel à super(...)
-        setCylindree(cylindree);
+        this.cylindree = cylindree;
     }
 
     public int getCylindree() { return cylindree; }

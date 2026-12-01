@@ -3,6 +3,8 @@ package clients;
 
 import com.sun.source.doctree.SystemPropertyTree;
 
+import java.util.Objects;
+
 public class Client {
 
     private String nom;
@@ -104,8 +106,8 @@ public class Client {
         public boolean equals(Object obj) {
             if (this == obj) return true;
             if (obj == null || getClass() != obj.getClass()) return false;
-                Client autre = (Client) obj;
-                return Objects.equals(this.numeroPermis, autre.numeroPermis);
+            Client autre = (Client) obj;
+            return Objects.equals(this.numeroPermis, autre.numeroPermis);
         }
 
         // Redéfinition de hashCode() : basé sur le MÊME attribut que equals()
