@@ -1,19 +1,24 @@
 package vehicules;
 
 public class Voiture extends Vehicule {
-    private int nombrePlaces;
-    private String typeCarburant;
-    private boolean boiteAutomatique;
+    protected int nombrePlaces;
+    protected String typeCarburant;
+    protected boolean boiteAutomatique;
 
-    public Voiture(String immatriculation, String marque, String modele, double tarifJournalier,
+    public Voiture(String immatriculation, String marque, String modele, int kilometrage,double tarifJournalier, boolean disponible,
                    int nombrePlaces, String typeCarburant, boolean boiteAutomatique) {
-        super(immatriculation, marque, modele, tarifJournalier);
+        super(immatriculation, marque, modele, kilometrage , tarifJournalier, disponible);
 
         this.boiteAutomatique = boiteAutomatique;
         this.nombrePlaces = nombrePlaces;
         this.typeCarburant = typeCarburant;
     }
 
+    public Voiture(int nombrePlaces, String typeCarburant, boolean boiteAutomatique ){
+        this.boiteAutomatique = boiteAutomatique;
+        this.nombrePlaces = nombrePlaces;
+        this.typeCarburant = typeCarburant;
+    }
 
     // ---------- Getters ----------
     public int getNombrePlaces() { return nombrePlaces; }
