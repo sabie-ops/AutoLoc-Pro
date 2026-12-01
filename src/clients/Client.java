@@ -93,24 +93,24 @@ public class Client {
         return compteurClients;
     }
 
-    //@Override
-    //    public String toString() {
-    //        return String.format("Client{%s %s, permis=%s, tel=%s}",
-    //                prenom, nom, numeroPermis, telephone);
-    //    }
-    //
-    //    // Redéfinition de equals() : égalité basée uniquement sur numeroPermis
-    //    @Override
-    //    public boolean equals(Object obj) {
-    //        if (this == obj) return true;
-    //        if (obj == null || getClass() != obj.getClass()) return false;
-    //        Client autre = (Client) obj;
-    //        return Objects.equals(this.numeroPermis, autre.numeroPermis);
-    //    }
-    //
-    //    // Redéfinition de hashCode() : basé sur le MÊME attribut que equals()
-    //    @Override
-    //    public int hashCode() {
-    //        return Objects.hash(numeroPermis);
-    //    }
+    @Override
+        public String toString() {
+           return String.format("Client{%s %s, permis=%s, tel=%s}",
+                   prenom, nom, numeroPermis, telephone);
+       }
+
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+                Client autre = (Client) obj;
+                return Objects.equals(this.numeroPermis, autre.numeroPermis);
+        }
+
+        // Redéfinition de hashCode() : basé sur le MÊME attribut que equals()
+        @Override
+        public int hashCode() {
+            return Objects.hash(numeroPermis);
+        }
 }

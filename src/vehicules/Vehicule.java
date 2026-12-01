@@ -26,8 +26,8 @@ public class Vehicule {
             this.immatriculation = immatriculation;
             this.marque = marque;
             this.modele = modele;
-            setKilometrage(kilometrage);
-            setTarifJournalier(tarifJournalier);
+            this.kilometrage =kilometrage;
+            this.tarifJournalier=tarifJournalier;
             this.disponible = disponible;
             compteurVehicules++;
     }
@@ -128,9 +128,6 @@ public class Vehicule {
     public int hashCode() {
         return Objects.hash(immatriculation);
     }
-
-
-
 }
 
 
