@@ -2,11 +2,11 @@ package vehicules;
 
 import java.util.Objects;
 public class Vehicule {
-    private String immatriculation;
-    private String marque;
-    private String modele;
+    protected String immatriculation;
+    protected String marque;
+    protected String modele;
     private int kilometrage;
-    private double tarifJournalier;
+    protected double tarifJournalier;
     private boolean disponible;
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
