@@ -5,13 +5,15 @@ public class Voiture extends Vehicule {
     private String typeCarburant;
     private boolean boiteAutomatique;
 
-    public Voiture(String immat, String marque, String modele, double tarif,
-                   int places, String carburant, boolean auto) {
-        super(immat, marque, modele, 0, tarif, true); // appel à super(...)
-        setNombrePlaces(places);
-        setTypeCarburant(carburant);
-        this.boiteAutomatique = auto;
+    public Voiture(String immatriculation, String marque, String modele, double tarifJournalier,
+                   int nombrePlaces, String typeCarburant, boolean boiteAutomatique) {
+        super(immatriculation, marque, modele, tarifJournalier);
+
+        this.boiteAutomatique = boiteAutomatique;
+        this.nombrePlaces = nombrePlaces;
+        this.typeCarburant = typeCarburant;
     }
+
 
     // ---------- Getters ----------
     public int getNombrePlaces() { return nombrePlaces; }
