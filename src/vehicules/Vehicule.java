@@ -49,7 +49,7 @@ public abstract class Vehicule implements Assurable, Reservable {
     }
 
 
-    public Vehicule(Vehicule v){
+    protected Vehicule(Vehicule v){
         this.immatriculation = v.immatriculation;
         this.marque = v.marque;
         this.modele = v.modele;

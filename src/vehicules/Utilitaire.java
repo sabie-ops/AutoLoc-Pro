@@ -1,6 +1,7 @@
 package vehicules;
+import interfaces.Maintenable;
 
-public class Utilitaire extends Vehicule {
+public class Utilitaire extends Vehicule implements Maintenable  {
     private double volumeChargement;
     private double capaciteCharge;
 
@@ -48,5 +49,27 @@ public class Utilitaire extends Vehicule {
     public String toString() {
         return "Utilitaire " + super.toString()
                 + " - " + volumeChargement + " m3 - " + capaciteCharge + " kg";
+    }
+
+    protected int kmProchainEntretien = Maintenable.KM_ENTRE_ENTRETIENS;
+
+    @Override
+    public boolean necessiteEntretien() {
+        return getKilometrage() >= kmProchainEntretien;
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) {
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    public void effectuerEntretien() {
+        etat = EtatVehicule.EN_MAINTENANCE;
+
+        journaliser("Entretien effectué");
+
+        kmProchainEntretien = getKilometrage() + KM_ENTRE_ENTRETIENS;
+
+        etat = EtatVehicule.DISPONIBLE;
     }
 }

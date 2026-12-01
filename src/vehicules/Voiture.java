@@ -1,6 +1,7 @@
 package vehicules;
 import interfaces.Maintenable;
-public class Voiture extends Vehicule  {
+
+public class Voiture extends Vehicule implements Maintenable {
     protected int nombrePlaces;
     protected String typeCarburant;
     protected boolean boiteAutomatique;
@@ -59,5 +60,25 @@ public class Voiture extends Vehicule  {
                 + " - boîte " + (boiteAutomatique ? "automatique" : "manuelle");
     }
 
+    protected int kmProchainEntretien = Maintenable.KM_ENTRE_ENTRETIENS;
 
+    @Override
+    public boolean necessiteEntretien() {
+        return getKilometrage() >= kmProchainEntretien;
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) {
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    public void effectuerEntretien() {
+        etat = EtatVehicule.EN_MAINTENANCE;
+
+        journaliser("Entretien effectué");
+
+        kmProchainEntretien = getKilometrage() + KM_ENTRE_ENTRETIENS;
+
+        etat = EtatVehicule.DISPONIBLE;
+    }
 }

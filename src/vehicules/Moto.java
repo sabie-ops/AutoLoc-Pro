@@ -1,6 +1,7 @@
 package vehicules;
+import interfaces.Maintenable;
 
-public class Moto extends Vehicule {
+public class Moto extends Vehicule implements Maintenable {
     private int cylindree;
 
     public Moto(String immat, String marque, String modele, double tarif, int cylindree) {
@@ -35,5 +36,28 @@ public class Moto extends Vehicule {
     @Override
     public String toString() {
         return "Moto " + super.toString() + " - " + cylindree + " cm3";
+    }
+
+
+    protected int kmProchainEntretien = Maintenable.KM_ENTRE_ENTRETIENS;
+
+    @Override
+    public boolean necessiteEntretien() {
+        return getKilometrage() >= kmProchainEntretien;
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) {
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    public void effectuerEntretien() {
+        etat = EtatVehicule.EN_MAINTENANCE;
+
+        journaliser("Entretien effectué");
+
+        kmProchainEntretien = getKilometrage() + KM_ENTRE_ENTRETIENS;
+
+        etat = EtatVehicule.DISPONIBLE;
     }
 }

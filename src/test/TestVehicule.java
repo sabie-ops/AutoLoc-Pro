@@ -10,44 +10,57 @@ import vehicules.VehiculeLuxe;
 public class TestVehicule {
     public static void main(String[] args){
 
-        Scanner sc = new Scanner(System.in);
+        Scanner sc0 = new Scanner(System.in);
 
-//        System.out.print("Entrez la marque : ");
-//        String marque = sc.nextLine();
-//
-//        System.out.print("Entrez le modèle : ");
-//        String modele = sc.nextLine();
-//
-//        Vehicule v0;
-//        v0 = new Vehicule("KEDLDEO0",marque,modele,40,35,true);
-//        System.out.println(v0);
-//
-//        Vehicule v2;
-//        v2 = new Vehicule(v0);
-//
-//        v0.rouler(250);
-//        System.out.println("Après 250 km :" + v0.getKilometrage());
-//
-//        Vehicule v1;
-//        v1= new Vehicule();
-//        System.out.println(v1);
-//
-//
-//        System.out.println(v2);
-//
-//        System.out.println(v2.equals(v1));
-//        System.out.println(v2.equals(v0));
-//
-//
-//        Vehicule[] tabVehicules = {
-//                new Vehicule("AA-111-AA", "Renault", "Clio", 10000, 35, true),
-//                new Vehicule("BB-222-BB", "Peugeot", "208", 5000, 40, true),
-//                new Vehicule("CC-333-CC", "Citroen", "C3", 15000, 30, false)
-//        };
-//
-//        for (Vehicule v : tabVehicules) {
-//            System.out.println(v);
-//        }
+        System.out.print("Entrez la marque : ");
+        String marque0 = sc0.nextLine();
+
+        System.out.print("Entrez le modèle : ");
+        String modele0 = sc0.nextLine();
+
+        Vehicule v0 = new Voiture(
+                "KEDLDEO0",
+                marque0,
+                modele0,
+                35,
+                5,
+                "Essence",
+                false
+        );
+
+        Scanner sc1 = new Scanner(System.in);
+
+        System.out.print("Entrez la marque : ");
+        String marque1 = sc1.nextLine();
+
+        System.out.print("Entrez le modèle : ");
+        String modele1 = sc1.nextLine();
+
+        Vehicule v1 = new Voiture(
+                "KEDLDEO0",
+                marque1,
+                modele1,
+                30,
+                4,
+                "Essence",
+                false
+        );
+
+        System.out.println(v0);
+        System.out.println(v1);
+        System.out.println(v0.equals(v1));
+
+        Vehicule[] tabVehicules = {
+                new Voiture("AA-111-BB","Peugeot","308",45.0,5,"Essence",false),
+                new Moto("AA-222-BB","Yamaha","MT-07",30.0,689),
+                new Utilitaire("AA-333-BB","Renault","Master",60.0,12.0,1200)
+        };
+
+        for (Vehicule v : tabVehicules) {
+            System.out.println(v);
+        }
+
+        System.out.println(" ");
 
         Vehicule[] flotte = {
                 new Voiture("AA-111-BB","Peugeot","308",45.0,5,"Essence",false),
