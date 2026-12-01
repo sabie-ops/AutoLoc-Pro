@@ -1,14 +1,14 @@
 package vehicules;
 
 public class Utilitaire extends Vehicule {
-    private double volumeChargement; // en m3
-    private double capaciteCharge;   // en kg
+    private double volumeChargement;
+    private double capaciteCharge;
 
     public Utilitaire(String immat, String marque, String modele, double tarif,
-                      double volume, double capacite) {
+                      double volumeChargement, double capaciteCharge) {
         super(immat, marque, modele, 0, tarif, true); // appel à super(...)
-        setVolumeChargement(volume);
-        setCapaciteCharge(capacite);
+        this.volumeChargement = volumeChargement;
+        this.capaciteCharge = capaciteCharge;
     }
 
     public double getVolumeChargement() { return volumeChargement; }
@@ -22,12 +22,12 @@ public class Utilitaire extends Vehicule {
         this.volumeChargement = volume;
     }
 
-    public void setCapaciteCharge(double capacite) {
-        if (capacite < 0) {
+    public void setCapaciteCharge(double capaciteCharge) {
+        if (capaciteCharge < 0) {
             System.out.println("ERREUR : capacité négative");
             return;
         }
-        this.capaciteCharge = capacite;
+        this.capaciteCharge = capaciteCharge;
     }
 
     // true si le poids est <= à la capacité de charge
