@@ -95,6 +95,10 @@ public class Client {
         return compteurClients;
     }
 
+    public double calculerRemise(){
+        return 0.0;
+    }
+
     @Override
         public String toString() {
            return String.format("Client{%s %s, permis=%s, tel=%s}",

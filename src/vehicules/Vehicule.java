@@ -115,7 +115,7 @@ public class Vehicule {
     public String toString() {
         return String.format("{immatriculation = '[%s]', marque = '%s', modele = '%s', kilometrage = '%d km', tarif = '%.2f %s/jour', disponible = '%s'}",
                 immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
-                disponible ? "True" : "False");
+                disponible ? "DISPONIBLE" : "INDISPONIBLE");
     }
 
     @Override

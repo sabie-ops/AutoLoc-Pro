@@ -5,8 +5,9 @@ public class VehiculeLuxe extends Voiture {
     private String[] options;
 
 
-    public VehiculeLuxe(int nombrePlaces,  String typeCarburant, boolean boiteAutomatique, boolean chauffeurInclus, String[] options){
-        super(nombrePlaces , typeCarburant , boiteAutomatique);
+    public VehiculeLuxe(String immatriculation, String marque, String modele,double tarifJournalier,
+                        int nombrePlaces,  String typeCarburant, boolean boiteAutomatique, boolean chauffeurInclus, String[] options){
+        super(immatriculation, marque, modele , tarifJournalier, nombrePlaces , typeCarburant , boiteAutomatique);
         this.chauffeurInclus = chauffeurInclus;
         this.options = options;
     }
