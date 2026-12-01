@@ -6,13 +6,14 @@ public class Utilitaire extends Vehicule {
 
     public Utilitaire(String immat, String marque, String modele, double tarif,
                       double volumeChargement, double capaciteCharge) {
-        super(immat, marque, modele, 0, tarif, true); // appel à super(...)
+        super(immat, marque, modele, 0, tarif, EtatVehicule.DISPONIBLE); // appel à super(...)
         this.volumeChargement = volumeChargement;
         this.capaciteCharge = capaciteCharge;
     }
 
+    @Override
     public double calculerTarifLocation(int nbJours){
-        return 0.0;
+        return (tarifJournalier * nbJours) + 20;
     }
 
     public String getCategorie(){

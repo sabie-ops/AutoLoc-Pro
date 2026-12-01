@@ -4,12 +4,13 @@ public class Moto extends Vehicule {
     private int cylindree;
 
     public Moto(String immat, String marque, String modele, double tarif, int cylindree) {
-        super(immat, marque, modele, 0, tarif, true); // appel à super(...)
+        super(immat, marque, modele, 0, tarif, EtatVehicule.DISPONIBLE); // appel à super(...)
         this.cylindree = cylindree;
     }
 
+    @Override
     public double calculerTarifLocation(int nbJours){
-        return 0.0;
+        return tarifJournalier * nbJours;
     }
 
     public String getCategorie(){

@@ -1,16 +1,18 @@
 package vehicules;
 
+import clients.Client;
 import interfaces.Assurable;
 import interfaces.Reservable;
 
 import java.util.Objects;
-public abstract class Vehicule implements Assurable {
+public abstract class Vehicule implements Assurable, Reservable {
     protected String immatriculation;
     protected String marque;
     protected String modele;
     private int kilometrage;
     protected double tarifJournalier;
-    private boolean disponible;
+//    private boolean disponible;
+    protected EtatVehicule etat;
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
     private double franchise;
@@ -31,18 +33,18 @@ public abstract class Vehicule implements Assurable {
        this.modele = "N/A";
        this.kilometrage = 0;
        this.tarifJournalier = 0.0;
-       this.disponible= true;
+       this.etat = EtatVehicule.DISPONIBLE;
 
         compteurVehicules++;
     }
 
-    public Vehicule(String immatriculation,String marque,String modele,int kilometrage,double tarifJournalier,boolean disponible){
+    public Vehicule(String immatriculation,String marque,String modele,int kilometrage,double tarifJournalier,EtatVehicule etat){
             this.immatriculation = immatriculation;
             this.marque = marque;
             this.modele = modele;
             this.kilometrage =kilometrage;
             this.tarifJournalier=tarifJournalier;
-            this.disponible =  disponible;
+            this.etat = etat;
             compteurVehicules++;
     }
 
@@ -53,7 +55,7 @@ public abstract class Vehicule implements Assurable {
         this.modele = v.modele;
         this.kilometrage = v.kilometrage;
         this.tarifJournalier = v.tarifJournalier;
-        this.disponible = v.disponible;
+        this.etat = v.etat;
 
         compteurVehicules++;
     }
@@ -68,7 +70,7 @@ public abstract class Vehicule implements Assurable {
     }
 
     public void afficherinfos(){
-       System.out.println("Vehicule"+"{"+"immatriculation = "+immatriculation+","+" marque = "+marque+","+" modele = "+modele+","+" km = "+kilometrage+","+" tarif = "+tarifJournalier+","+" disponible = "+disponible+"}");
+       System.out.println("Vehicule"+"{"+"immatriculation = "+immatriculation+","+" marque = "+marque+","+" modele = "+modele+","+" km = "+kilometrage+","+" tarif = "+tarifJournalier+","+" Etat = "+etat+"}");
     }
     //Getters
     public String getImmatriculation(){
@@ -86,8 +88,8 @@ public abstract class Vehicule implements Assurable {
     public double getTarifJournalier(){
         return tarifJournalier;
     }
-    public boolean getDisponible(){
-        return disponible;
+    public boolean isDisponible() {
+        return etat == EtatVehicule.DISPONIBLE;
     }
 
     //Setters
@@ -116,8 +118,8 @@ public abstract class Vehicule implements Assurable {
         }this.tarifJournalier = tarifJournalier;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void setEtat(EtatVehicule etat) {
+        this.etat = etat;
     }
 
     public static int getCompteurVehicules(){
@@ -126,9 +128,9 @@ public abstract class Vehicule implements Assurable {
 
     @Override
     public String toString() {
-        return String.format("{immatriculation = '[%s]', marque = '%s', modele = '%s', kilometrage = '%d km', tarif = '%.2f %s/jour', disponible = '%s'}",
+        return String.format("{immatriculation = '[%s]', marque = '%s', modele = '%s', kilometrage = '%d km', tarif = '%.2f %s/jour', etat = '%s'}",
                 immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
-                disponible ? "DISPONIBLE" : "INDISPONIBLE");
+                etat);
     }
 
     @Override
@@ -157,6 +159,23 @@ public abstract class Vehicule implements Assurable {
         return true;
     }
 
+    public boolean estDisponiblePourReservation() {
+        return etat == EtatVehicule.DISPONIBLE;
+    }
+
+    public void reserver(Client client, int dureeJours) {
+
+        if (!estDisponiblePourReservation()) {
+            System.out.println("Véhicule indisponible.");
+            return;
+        }
+
+        etat = EtatVehicule.LOUE;
+    }
+
+    public void libererReservation() {
+        etat = EtatVehicule.DISPONIBLE;
+    }
 
 }
 

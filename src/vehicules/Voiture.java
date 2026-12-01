@@ -1,21 +1,26 @@
 package vehicules;
-
-public class Voiture extends Vehicule {
+import interfaces.Maintenable;
+public class Voiture extends Vehicule  {
     protected int nombrePlaces;
     protected String typeCarburant;
     protected boolean boiteAutomatique;
 
     public Voiture(String immatriculation, String marque, String modele,double tarifJournalier,
                    int nombrePlaces, String typeCarburant, boolean boiteAutomatique) {
-        super(immatriculation, marque, modele, 0 , tarifJournalier, true);
+        super(immatriculation, marque, modele, 0 , tarifJournalier, EtatVehicule.DISPONIBLE);
 
         this.boiteAutomatique = boiteAutomatique;
         this.nombrePlaces = nombrePlaces;
         this.typeCarburant = typeCarburant;
     }
 
-    public double calculerTarifLocation(int nbJours){
-        return 0.0;
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        if (nbJours >= 7) {
+            return tarifJournalier * nbJours * 0.9;
+        }
+
+        return tarifJournalier * nbJours;
     }
 
     public String getCategorie(){
@@ -53,4 +58,6 @@ public class Voiture extends Vehicule {
                 + " - " + typeCarburant
                 + " - boîte " + (boiteAutomatique ? "automatique" : "manuelle");
     }
+
+
 }
