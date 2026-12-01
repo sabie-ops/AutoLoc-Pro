@@ -112,9 +112,9 @@ public class Vehicule {
 
     @Override
     public String toString() {
-        return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",
+        return String.format("{immatriculation = '[%s]', marque = '%s', modele = '%s', kilometrage = '%d km', tarif = '%.2f %s/jour', disponible = '%s'}",
                 immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
-                disponible ? "DISPONIBLE" : "INDISPONIBLE");
+                disponible ? "True" : "False");
     }
 
     @Override
