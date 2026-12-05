@@ -91,6 +91,9 @@ public abstract class Vehicule implements Assurable, Reservable {
     public boolean isDisponible() {
         return etat == EtatVehicule.DISPONIBLE;
     }
+    public EtatVehicule getEtat() {
+        return etat;
+    }
 
     //Setters
     public void setMarque(String marque) {
