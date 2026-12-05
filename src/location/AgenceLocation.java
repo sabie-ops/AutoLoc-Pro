@@ -6,7 +6,6 @@ import interfaces.Maintenable;
 import vehicules.EtatVehicule;
 import vehicules.Moto;
 import vehicules.Utilitaire;
-import vehicules.Vehicule;
 import vehicules.VehiculeLuxe;
 import vehicules.Voiture;
 
@@ -150,5 +149,87 @@ public class AgenceLocation {
         return true;
     }
 
+    public Client rechercherClientParPermis(String numeroPermis){
+        for(int i = 0; i < nbClients; i++){
+            if(clients[i].getNumeroPermis().equalsIgnoreCase(numeroPermis)){
+                return clients[i];
+            }
+        }
+        return null ;
+    }
 
+    public boolean retournerVehicule(String immat){
+        for(int i = 0; i < nbContrats; i++){
+            if(!contrats[i].isCloture() && contrats[i].getImmatriculation().equalsIgnoreCase(immat)){
+                contrats[i].cloturerContrat();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void afficherFlotte(){
+        for (int i = 0; i < nbVehicules; i++) {
+            System.out.println(flotte[i]);
+        }
+    }
+
+    public void afficherVehiculesAEntretenir() {
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i] instanceof Maintenable) {
+                Maintenable m = (Maintenable) flotte[i];
+                if (m.necessiteEntretien()) {
+                    System.out.println(flotte[i]);
+                }
+            }
+        }
+    }
+
+    public boolean effectuerEntretien(String immat) {
+        Vehicule v = rechercherParImmatriculation(immat);
+        if (v != null && v instanceof Maintenable) {
+            ((Maintenable) v).effectuerEntretien();
+            return true;
+        }
+        return false;
+    }
+
+    public void afficherCatalogueParCategorie() {
+        for (int i = 0; i < nbVehicules; i++) {
+            String categorieCourante = flotte[i].getCategorie();
+            boolean dejaAffichee = false;
+
+            for (int j = 0; j < i; j++) {
+                if (flotte[j].getCategorie().equalsIgnoreCase(categorieCourante)) {
+                    dejaAffichee = true;
+                }
+            }
+
+            if (!dejaAffichee) {
+                System.out.println("=== Catégorie : " + categorieCourante + " ===");
+                for (int k = 0; k < nbVehicules; k++) {
+                    if (flotte[k].getCategorie().equalsIgnoreCase(categorieCourante)) {
+                        System.out.println(flotte[k]);
+                    }
+                }
+            }
+        }
+    }
+
+    public void afficherHistoriqueClient(String numeroPermis) {
+        for (int i = 0; i < nbContrats; i++) {
+            if (contrats[i].getClient().getNumeroPermis().equalsIgnoreCase(numeroPermis)) {
+                System.out.println(contrats[i]);
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "AgenceLocation [nbVehicules=" + nbVehicules
+                + ", nbClients=" + nbClients
+                + ", nbContrats=" + nbContrats + "]";
+    }
 }
+
+
