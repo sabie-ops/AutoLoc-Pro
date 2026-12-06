@@ -2,6 +2,7 @@ package app;
 
 import java.util.Scanner;
 import location.AgenceLocation;
+import location.ContratLocation;
 
 import vehicules.Vehicule;
 import vehicules.EtatVehicule;
@@ -43,7 +44,7 @@ public class MenuPrincipal {
 
             switch (choix) {
 
-                case 1:
+                case 1: {
 
                     System.out.println("Type de véhicule :");
                     System.out.println("1. Voiture");
@@ -79,6 +80,7 @@ public class MenuPrincipal {
                                     false
                             );
                             break;
+
 
                         case 2:
                             System.out.print("Cylindrée : ");
@@ -121,8 +123,9 @@ public class MenuPrincipal {
                     }
 
                     break;
+                }
 
-                case 2:
+                case 2: {
 
                     System.out.println("Type de client :");
                     System.out.println("1. Particulier");
@@ -155,7 +158,7 @@ public class MenuPrincipal {
                                 permis,
                                 telephone,
                                 anneeNaissance,
-                        true
+                                true
                         );
 
                     } else if (typeClient == 2) {
@@ -199,30 +202,115 @@ public class MenuPrincipal {
                     }
 
                     break;
+                }
 
-                case 3:
-                    System.out.println("Louer un véhicule");
-                    break;
+                case 3: {
 
-                case 4:
-                    System.out.println("Retourner un véhicule");
-                    break;
+                    System.out.print("Numéro de permis : ");
+                    String permis = sc.nextLine();
 
-                case 5:
-                    System.out.println("Afficher la flotte");
-                    break;
+                    Client client =
+                            agence.rechercherClientParPermis(permis);
 
-                case 6:
-                    System.out.println("Afficher les véhicules disponibles");
-                    break;
+                    System.out.print("Immatriculation : ");
+                    String immat = sc.nextLine();
 
-                case 7:
-                    System.out.println("Afficher les véhicules à entretenir");
-                    break;
+                    Vehicule vehicule =
+                            agence.rechercherParImmatriculation(immat);
 
-                case 8:
-                    System.out.println("Effectuer l'entretien");
+                    System.out.print("Date de début : ");
+                    int dateDebut =
+                            Integer.parseInt(sc.nextLine());
+
+                    System.out.print("Durée (jours) : ");
+                    int duree =
+                            Integer.parseInt(sc.nextLine());
+
+                    ContratLocation contrat =
+                            agence.louerVehicule(
+                                    client,
+                                    vehicule,
+                                    dateDebut,
+                                    duree
+                            );
+
+                    if (contrat != null) {
+                        System.out.println("Location créée.");
+                    } else {
+                        System.out.println("Échec de la location.");
+                    }
+
                     break;
+                }
+
+                case 4: {
+
+                    System.out.print("Immatriculation : ");
+                    String immat = sc.nextLine();
+
+                    boolean retour =
+                            agence.retournerVehicule(immat);
+
+                    if (retour) {
+                        System.out.println("Véhicule retourné.");
+                    } else {
+                        System.out.println("Aucun contrat actif trouvé.");
+                    }
+
+                    break;
+                }
+
+                case 5: {
+
+                    if (agence.getNbVehicules() == 0) {
+                        System.out.println("La flotte est vide.");
+                    } else {
+                        agence.afficherFlotte();
+                    }
+
+                    break;
+                }
+
+                case 6: {
+
+                    if (agence.getNbVehicules() == 0) {
+                        System.out.println("Aucun véhicule dans la flotte.");
+                    } else {
+                        agence.afficherVehiculesDisponibles();
+                    }
+
+                    break;
+                }
+
+                case 7: {
+
+                    if (agence.getNbVehicules() == 0) {
+
+                        System.out.println("Aucun véhicule dans la flotte.");
+
+                    } else {
+
+                        agence.afficherVehiculesAEntretenir();
+                    }
+
+                    break;
+                }
+
+                case 8: {
+
+                    System.out.print("Immatriculation : ");
+                    String immat = sc.nextLine();
+
+                    boolean entretien = agence.effectuerEntretien(immat);
+
+                    if (entretien == true) {
+                        System.out.println("Entretien effectué avec succès.");
+                    } else {
+                        System.out.println("Véhicule introuvable ou non maintenable.");
+                    }
+
+                    break;
+                }
 
                 case 9:
                     System.out.println("Afficher les statistiques");
