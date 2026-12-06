@@ -136,11 +136,9 @@ public class MenuPrincipal {
 
                         System.out.print("Nom : ");
                         String nom = sc.nextLine();
-                        System.out.println("DEBUG nom=[" + nom + "]");
 
                         System.out.print("Prenom : ");
                         String prenom = sc.nextLine();
-                        System.out.println("DEBUG nom=[" + prenom + "]");
 
                         System.out.print("Numéro permis : ");
                         String permis = sc.nextLine();
