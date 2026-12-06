@@ -160,7 +160,7 @@ public class AgenceLocation {
 
     public boolean retournerVehicule(String immat){
         for(int i = 0; i < nbContrats; i++){
-            if(!contrats[i].isCloture() && contrats[i].getImmatriculation().equalsIgnoreCase(immat)){
+            if(!contrats[i].isCloture() && contrats[i].getVehicule().getImmatriculation().equalsIgnoreCase(immat)){
                 contrats[i].cloturerContrat();
                 return true;
             }
