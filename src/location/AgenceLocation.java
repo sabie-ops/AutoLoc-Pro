@@ -70,29 +70,43 @@ public class AgenceLocation {
 
     public void afficherStatistiques(){
         double chiffreAffaires = 0.0;
+
         for(int i = 0; i < nbContrats; i++){
+
             if(contrats[i].isCloture()){
                 chiffreAffaires = chiffreAffaires + contrats[i].calculerMontantTotal();
             }
+
         }
+
         int nbLoues = 0;
         int nbReviser = 0;
+
         for(int i = 0; i < nbVehicules; i++){
+
             if(flotte[i].getEtat() == EtatVehicule.LOUE){
                 nbLoues++;
             }
+
             if (flotte[i] instanceof Maintenable) {
+
                 if (((Maintenable) flotte[i]).necessiteEntretien()) {
                     nbReviser++;
                 }
-        }}
-    double tauxOccupation = 0.0;
-    if(nbVehicules > 0){
-        tauxOccupation = ((double) nbLoues / nbVehicules) * 100;
+
+            }
+
+        }
+
+        double tauxOccupation = 0.0;
+
+        if(nbVehicules > 0){
+            tauxOccupation = ((double) nbLoues / nbVehicules) * 100;
+        }
+            System.out.println("Chiffre d'affaires : " + chiffreAffaires + " EUR");
+            System.out.println("Taux d'occupation : " + tauxOccupation + " %");
+            System.out.println("Véhicules à réviser : " + nbReviser);
     }
-        System.out.println("Chiffre d'affaires : " + chiffreAffaires + " EUR");
-        System.out.println("Taux d'occupation : " + tauxOccupation + " %");
-        System.out.println("Véhicules à réviser : " + nbReviser);}
 
     public void compterVehiculesParCategorie(){
         int nbVoitures = 0;
@@ -171,6 +185,7 @@ public class AgenceLocation {
     public void afficherFlotte(){
         for (int i = 0; i < nbVehicules; i++) {
             System.out.println(flotte[i]);
+            System.out.println(" ");
         }
     }
 
@@ -208,8 +223,10 @@ public class AgenceLocation {
             if (!dejaAffichee) {
                 System.out.println("=== Catégorie : " + categorieCourante + " ===");
                 for (int k = 0; k < nbVehicules; k++) {
+
                     if (flotte[k].getCategorie().equalsIgnoreCase(categorieCourante)) {
                         System.out.println(flotte[k]);
+                        System.out.println(" ");
                     }
                 }
             }

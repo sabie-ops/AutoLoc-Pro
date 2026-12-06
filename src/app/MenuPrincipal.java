@@ -20,6 +20,90 @@ public class MenuPrincipal {
     public static void main(String[] args) {
 
         AgenceLocation agence = new AgenceLocation(20, 20, 20);
+
+        Voiture v1 = new Voiture(
+                "AA111",
+                "Peugeot",
+                "308",
+                45,
+                5,
+                "Essence",
+                false
+        );
+        v1.rouler(12000);
+
+        Moto v2 = new Moto(
+                "AB222",
+                "Yamaha",
+                "MT07",
+                30,
+                689
+        );
+
+        Utilitaire v3 = new Utilitaire(
+                "AC333",
+                "Renault",
+                "Master",
+                60,
+                12,
+                1200
+        );
+        v3.rouler(13000);
+
+        VehiculeLuxe v4 = new VehiculeLuxe(
+                "AD444",
+                "Mercedes",
+                "Classe S",
+                250,
+                4,
+                "Essence",
+                true,
+                true,
+                new String[]{"WiFi", "Bar"}
+        );
+
+        Voiture v5 = new Voiture(
+                "AE555",
+                "Renault",
+                "Clio",
+                35,
+                5,
+                "Diesel",
+                false
+        );
+
+        agence.ajouterVehicule(v1);
+        agence.ajouterVehicule(v2);
+        agence.ajouterVehicule(v3);
+        agence.ajouterVehicule(v4);
+        agence.ajouterVehicule(v5);
+
+
+
+        Particulier p1 = new Particulier(
+                "Dupont",
+                "Jean",
+                "VST234",
+                "0600000000",
+                1995,
+                true
+        );
+
+        Entreprise e1 = new Entreprise(
+                "Martin",
+                "Paul",
+                "ENT001",
+                "0102030405",
+                1980,
+                "TechCorp",
+                "123456789"
+        );
+
+        agence.ajouterClient(p1);
+        agence.ajouterClient(e1);
+
+
+
         Scanner sc = new Scanner(System.in);
         int choix;
 
@@ -218,7 +302,7 @@ public class MenuPrincipal {
                     Vehicule vehicule =
                             agence.rechercherParImmatriculation(immat);
 
-                    System.out.print("Date de début : ");
+                    System.out.print("Date de début (numéro de jour (1 à 365) ): ");
                     int dateDebut =
                             Integer.parseInt(sc.nextLine());
 
@@ -312,13 +396,30 @@ public class MenuPrincipal {
                     break;
                 }
 
-                case 9:
-                    System.out.println("Afficher les statistiques");
-                    break;
+                case 9: {
 
-                case 10:
-                    System.out.println("Afficher le catalogue");
+                    if (agence.getNbVehicules() == 0) {
+
+                        System.out.println("Aucune statistique disponible.");
+
+                    } else {
+
+                        agence.afficherStatistiques();
+                    }
+
                     break;
+                }
+
+                case 10: {
+
+                    if (agence.getNbVehicules() == 0) {
+                        System.out.println("La flotte est vide.");
+                    } else {
+                        agence.afficherCatalogueParCategorie();
+                    }
+
+                    break;
+                }
 
                 case 0:
                     System.out.println("Au revoir !");

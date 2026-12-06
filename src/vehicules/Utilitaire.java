@@ -18,7 +18,7 @@ public class Utilitaire extends Vehicule implements Maintenable  {
     }
 
     public String getCategorie(){
-        return null;
+        return "utilitaire";
     }
 
     public double getVolumeChargement() { return volumeChargement; }
