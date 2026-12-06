@@ -3,12 +3,25 @@ package app;
 import java.util.Scanner;
 import location.AgenceLocation;
 
+import vehicules.Vehicule;
+import vehicules.EtatVehicule;
+import vehicules.Moto;
+import vehicules.Utilitaire;
+import vehicules.VehiculeLuxe;
+import vehicules.Voiture;
+
+import clients.Client;
+import clients.Entreprise;
+import clients.Particulier;
+
 public class MenuPrincipal {
 
     public static void main(String[] args) {
 
+        AgenceLocation agence = new AgenceLocation(20, 20, 20);
         Scanner sc = new Scanner(System.in);
         int choix;
+
 
         do {
             System.out.println("\n========== AUTOLOC PRO ==========");
@@ -26,15 +39,167 @@ public class MenuPrincipal {
 
             System.out.print("Votre choix : ");
             choix = sc.nextInt();
+            sc.nextLine();
 
             switch (choix) {
 
                 case 1:
-                    System.out.println("Ajouter un véhicule");
+
+                    System.out.println("Type de véhicule :");
+                    System.out.println("1. Voiture");
+                    System.out.println("2. Moto");
+                    System.out.println("3. Utilitaire");
+
+                    int type = Integer.parseInt(sc.nextLine());
+
+                    System.out.print("Immatriculation : ");
+                    String immat = sc.nextLine();
+
+                    System.out.print("Marque : ");
+                    String marque = sc.nextLine();
+
+                    System.out.print("Modèle : ");
+                    String modele = sc.nextLine();
+
+                    System.out.print("Tarif journalier : ");
+                    double tarif = Double.parseDouble(sc.nextLine());
+
+                    Vehicule v = null;
+
+                    switch (type) {
+
+                        case 1:
+                            v = new Voiture(
+                                    immat,
+                                    marque,
+                                    modele,
+                                    tarif,
+                                    5,
+                                    "Essence",
+                                    false
+                            );
+                            break;
+
+                        case 2:
+                            System.out.print("Cylindrée : ");
+                            int cylindree =
+                                    Integer.parseInt(sc.nextLine());
+
+                            v = new Moto(
+                                    immat,
+                                    marque,
+                                    modele,
+                                    tarif,
+                                    cylindree
+                            );
+                            break;
+
+                        case 3:
+                            System.out.print("Volume utile : ");
+                            double volume =
+                                    Double.parseDouble(sc.nextLine());
+
+                            System.out.print("Charge utile : ");
+                            double charge =
+                                    Double.parseDouble(sc.nextLine());
+
+                            v = new Utilitaire(
+                                    immat,
+                                    marque,
+                                    modele,
+                                    tarif,
+                                    volume,
+                                    charge
+                            );
+                            break;
+                    }
+
+                    if (agence.ajouterVehicule(v)) {
+                        System.out.println("Véhicule ajouté.");
+                    } else {
+                        System.out.println("Ajout refusé.");
+                    }
+
                     break;
 
                 case 2:
-                    System.out.println("Ajouter un client");
+
+                    System.out.println("Type de client :");
+                    System.out.println("1. Particulier");
+                    System.out.println("2. Entreprise");
+
+                    int typeClient = Integer.parseInt(sc.nextLine());
+
+                    Client client = null;
+
+                    if (typeClient == 1) {
+
+                        System.out.print("Nom : ");
+                        String nom = sc.nextLine();
+                        System.out.println("DEBUG nom=[" + nom + "]");
+
+                        System.out.print("Prenom : ");
+                        String prenom = sc.nextLine();
+                        System.out.println("DEBUG nom=[" + prenom + "]");
+
+                        System.out.print("Numéro permis : ");
+                        String permis = sc.nextLine();
+
+                        System.out.print("Telephone : ");
+                        String telephone = sc.nextLine();
+
+                        System.out.print("Annee de Naissance : ");
+                        int anneeNaissance = Integer.parseInt(sc.nextLine());
+
+                        client = new Particulier(
+                                nom,
+                                prenom,
+                                permis,
+                                telephone,
+                                anneeNaissance,
+                        true
+                        );
+
+                    } else if (typeClient == 2) {
+
+                        System.out.print("Nom : ");
+                        String nom = sc.nextLine();
+
+                        System.out.print("Prenom : ");
+                        String prenom = sc.nextLine();
+
+                        System.out.print("Numéro permis : ");
+                        String permis = sc.nextLine();
+
+                        System.out.print("Telephone : ");
+                        String telephone = sc.nextLine();
+
+                        System.out.print("Annee de Naissance : ");
+                        int anneeNaissance = Integer.parseInt(sc.nextLine());
+
+                        System.out.print("Raison sociale : ");
+                        String raison = sc.nextLine();
+
+                        System.out.print("SIRET : ");
+                        String siret = sc.nextLine();
+
+                        client = new Entreprise(
+                                nom,
+                                prenom,
+                                permis,
+                                telephone,
+                                anneeNaissance,
+                                raison,
+                                siret
+                        );
+                    }
+
+                    if (agence.ajouterClient(client)) {
+                        System.out.println("Client ajouté avec succès.");
+                    } else {
+                        System.out.println("Ajout refusé.");
+                    }
+
                     break;
 
                 case 3:
