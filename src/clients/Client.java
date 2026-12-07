@@ -138,7 +138,7 @@ public class Client {
             return Objects.equals(this.numeroPermis, autre.numeroPermis);
         }
 
-        // Redéfinition de hashCode() : basé sur le MÊME attribut que equals()
+
     /**
      * Retourne le code de hachage du client.
      *

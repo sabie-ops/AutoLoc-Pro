@@ -54,7 +54,6 @@ public class Utilitaire extends Vehicule implements Maintenable  {
         this.capaciteCharge = capaciteCharge;
     }
 
-    // true si le poids est <= à la capacité de charge
     /**
      * Vérifie si l'utilitaire peut transporter une charge donnée.
      *
