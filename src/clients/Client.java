@@ -5,6 +5,10 @@ import com.sun.source.doctree.SystemPropertyTree;
 
 import java.util.Objects;
 
+/**
+ * Représente un client de l'agence de location.
+ * Un client est identifié par son numéro de permis.
+ */
 public class Client {
 
     private String nom;
@@ -43,6 +47,12 @@ public class Client {
         compteurClients++;
     }
 
+    /**
+     * Calcule l'âge du client.
+     *
+     * @param anneeCourante année utilisée pour le calcul
+     * @return âge du client
+     */
     public int calculerAge(int anneeCourante) {
         return anneeCourante - anneeNaissance;
     }
@@ -83,22 +93,30 @@ public class Client {
         this.anneeNaissance = anneeNaissance;
     }
 
-    public void afficherInfo(){
-        System.out.println("nom : "+nom);
-        System.out.println("prenom : "+prenom);
-        System.out.println("numero permis : "+numeroPermis);
-        System.out.println("telephone : "+telephone);
-        System.out.println("annee de naissance : "+anneeNaissance);
-    }
 
+    /**
+     * Retourne le nombre total de clients créés.
+     *
+     * @return nombre de clients
+     */
     public static int getCompteurClients(){
         return compteurClients;
     }
 
+    /**
+     * Calcule la remise accordée au client.
+     *
+     * @return taux de remise appliqué
+     */
     public double calculerRemise(){
         return 0.0;
     }
 
+    /**
+     * Retourne une représentation textuelle du client.
+     *
+     * @return description du client
+     */
     @Override
         public String toString() {
            return String.format("Client{%s %s, permis=%s, tel=%s}",
@@ -106,6 +124,12 @@ public class Client {
        }
 
 
+    /**
+     * Compare deux clients à partir de leur numéro de permis.
+     *
+     * @param obj objet à comparer
+     * @return true si les clients sont identiques
+     */
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
@@ -115,6 +139,11 @@ public class Client {
         }
 
         // Redéfinition de hashCode() : basé sur le MÊME attribut que equals()
+    /**
+     * Retourne le code de hachage du client.
+     *
+     * @return code de hachage basé sur le numéro de permis
+     */
         @Override
         public int hashCode() {
             return Objects.hash(numeroPermis);

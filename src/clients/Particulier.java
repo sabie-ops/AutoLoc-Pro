@@ -1,7 +1,11 @@
 package clients;
 
+/**
+ * Représente un client particulier.
+ * Un particulier peut bénéficier d'une remise spécifique.
+ */
 public class Particulier extends Client{
-    public boolean estAssurePlusUnAn;
+    private boolean estAssurePlusUnAn;
 
     public Particulier (
             String nom,
@@ -22,6 +26,19 @@ public class Particulier extends Client{
         this.estAssurePlusUnAn = estAssurePlusUnAn;
     }
 
+    public boolean getEstAssurePlusUnAn() {
+        return estAssurePlusUnAn;
+    }
+
+    public void setEstAssurePlusUnAn(boolean estAssurePlusUnAn){
+        this.estAssurePlusUnAn = estAssurePlusUnAn;
+    }
+
+    /**
+     * Calcule la remise accordée à un client particulier.
+     *
+     * @return taux de remise de 5 %
+     */
     @Override
     public double calculerRemise(){
         return 0.05;

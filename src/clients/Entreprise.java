@@ -1,8 +1,13 @@
 package clients;
 
+/**
+ * Représente un client professionnel.
+ * Une entreprise bénéficie d'une remise spécifique
+ * sur les contrats de location.
+ */
 public class Entreprise extends Client{
-    public String raisonSociale;
-    public String siret;
+    private String raisonSociale;
+    private String siret;
 
     public Entreprise(
             String nom,
@@ -25,6 +30,27 @@ public class Entreprise extends Client{
         this.siret = siret;
     }
 
+    public String getRaisonSociale(){
+        return raisonSociale;
+    }
+
+    public String getSiret(){
+        return siret;
+    }
+
+    public void setRaisonSociale(String raisonSociale){
+        this.raisonSociale = raisonSociale;
+    }
+
+    public void setSiret(String siret){
+        this.siret = siret;
+    }
+
+    /**
+     * Calcule la remise accordée à une entreprise.
+     *
+     * @return taux de remise de 10 %
+     */
     @Override
     public double calculerRemise(){
         return 0.10;

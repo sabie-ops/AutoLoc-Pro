@@ -5,6 +5,12 @@ import interfaces.Assurable;
 import interfaces.Reservable;
 
 import java.util.Objects;
+
+/**
+ * Représente un véhicule louable de l'agence.
+ * Classe abstraite mère de toutes les catégories de véhicules.
+ */
+
 public abstract class Vehicule implements Assurable, Reservable {
     protected String immatriculation;
     protected String marque;
@@ -17,7 +23,20 @@ public abstract class Vehicule implements Assurable, Reservable {
     public static final String DEVISE = "EUR";
     private double franchise;
 
+    /**
+     * Calcule le tarif de location du véhicule.
+     *
+     * @param nbJours nombre de jours de location
+     * @return montant total de la location
+     */
+
     public abstract double calculerTarifLocation(int nbJours);
+
+    /**
+     * Retourne le nom de la catégorie du véhicule.
+     *
+     * @return catégorie du véhicule
+     */
 
     public abstract String getCategorie();
 
@@ -60,6 +79,12 @@ public abstract class Vehicule implements Assurable, Reservable {
         compteurVehicules++;
     }
 
+    /**
+     * Ajoute des kilomètres au véhicule.
+     *
+     * @param km nombre de kilomètres parcourus
+     */
+
     public void rouler(int km){
         if (km < 0) {
             System.out.println("ERREUR : km négatif");
@@ -69,9 +94,6 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     }
 
-    public void afficherinfos(){
-       System.out.println("Vehicule"+"{"+"immatriculation = "+immatriculation+","+" marque = "+marque+","+" modele = "+modele+","+" km = "+kilometrage+","+" tarif = "+tarifJournalier+","+" Etat = "+etat+"}");
-    }
     //Getters
     public String getImmatriculation(){
         return immatriculation;
@@ -125,10 +147,20 @@ public abstract class Vehicule implements Assurable, Reservable {
         this.etat = etat;
     }
 
+    /**
+     * Retourne le nombre total de véhicules créés.
+     *
+     * @return nombre total de véhicules
+     */
     public static int getCompteurVehicules(){
         return compteurVehicules;
     }
 
+    /**
+     * Retourne une représentation textuelle du véhicule.
+     *
+     * @return description du véhicule
+     */
     @Override
     public String toString() {
         return String.format("{immatriculation = '[%s]', marque = '%s', modele = '%s', kilometrage = '%d km', tarif = '%.2f %s/jour', etat = '%s'}",
@@ -136,6 +168,12 @@ public abstract class Vehicule implements Assurable, Reservable {
                 etat);
     }
 
+    /**
+     * Compare deux véhicules à partir de leur immatriculation.
+     *
+     * @param obj objet à comparer
+     * @return true si les véhicules sont égaux
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -143,6 +181,12 @@ public abstract class Vehicule implements Assurable, Reservable {
         Vehicule autre = (Vehicule) obj;
         return Objects.equals(this.immatriculation, autre.immatriculation);
     }
+
+    /**
+     * Calcule le code de hachage du véhicule.
+     *
+     * @return code de hachage
+     */
     @Override
     public int hashCode() {
         return Objects.hash(immatriculation);
@@ -150,22 +194,50 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     public double TAUX_BASE_ASSURANCE = 0.03;
 
+
+    /**
+     * Calcule la prime d'assurance journalière.
+     *
+     * @return montant de la prime d'assurance
+     */
     public double calculerPrimeAssurance(){
         return TAUX_BASE_ASSURANCE * tarifJournalier;
     }
 
+    /**
+     * Souscrit une assurance en enregistrant la franchise.
+     *
+     * @param montantFranchise montant de la franchise
+     */
     public void souscrireAssurance(double montantFranchise){
         this.franchise = montantFranchise;
     }
 
+    /**
+     * Indique si le véhicule est assuré.
+     *
+     * @return true si le véhicule est assuré
+     */
     public boolean estAssure(){
         return true;
     }
+
+    /**
+     * Vérifie si le véhicule est disponible à la réservation.
+     *
+     * @return true si le véhicule est disponible
+     */
 
     public boolean estDisponiblePourReservation() {
         return etat == EtatVehicule.DISPONIBLE;
     }
 
+    /**
+     * Réserve le véhicule pour un client.
+     *
+     * @param client client réservant le véhicule
+     * @param dureeJours durée de réservation
+     */
     public void reserver(Client client, int dureeJours) {
 
         if (!estDisponiblePourReservation()) {
@@ -176,6 +248,9 @@ public abstract class Vehicule implements Assurable, Reservable {
         etat = EtatVehicule.LOUE;
     }
 
+    /**
+     * Libère la réservation du véhicule.
+     */
     public void libererReservation() {
         etat = EtatVehicule.DISPONIBLE;
     }

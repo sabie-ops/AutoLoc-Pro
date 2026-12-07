@@ -34,7 +34,7 @@ public class ContratLocation {
         return vehicule.calculerTarifLocation(dureeJours) * (1 - client.calculerRemise());
     }
     /**
-     * @return cloture le contrat et libére la réservation du véhicule
+     * cloture le contrat et libére la réservation du véhicule
      */
     public void cloturerContrat() {
         this.cloture = true;

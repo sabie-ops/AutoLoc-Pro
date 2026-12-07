@@ -1,6 +1,11 @@
 package vehicules;
 import interfaces.Maintenable;
 
+/**
+ * Représente une voiture de location.
+ * Une voiture possède un nombre de places,
+ * un type de carburant et un type de boîte de vitesses.
+ */
 public class Voiture extends Vehicule implements Maintenable {
     protected int nombrePlaces;
     protected String typeCarburant;
@@ -14,6 +19,13 @@ public class Voiture extends Vehicule implements Maintenable {
         this.nombrePlaces = nombrePlaces;
         this.typeCarburant = typeCarburant;
     }
+
+    /**
+     * Calcule le tarif *e location d'une voiture.
+     *
+     * @param nbJours durée de location
+     * @return montant total de la*location
+     */
 
     @Override
     public double calculerTarifLocation(int nbJours) {
@@ -52,6 +64,11 @@ public class Voiture extends Vehicule implements Maintenable {
     }
 
     // Étend le toString() hérité
+    /**
+     * Retourne une représentation textuelle de la voiture.
+     *
+     * @return description complète de la voiture
+     */
     @Override
     public String toString() {
         return "Voiture " + super.toString()
@@ -62,16 +79,32 @@ public class Voiture extends Vehicule implements Maintenable {
 
     protected int kmProchainEntretien = Maintenable.KM_ENTRE_ENTRETIENS;
 
+    /**
+     * Vérifie si la voiture nécessite un entretien.
+     *
+     * @return true si le kilométrage atteint le prochain seuil d'entretien
+     */
     @Override
     public boolean necessiteEntretien() {
         return getKilometrage() >= kmProchainEntretien;
     }
 
+    /**
+     * Planifie le prochain entretien.
+     *
+     * @param kmProchainEntretien kilométrage du prochain entretien
+     */
     @Override
     public void planifierEntretien(int kmProchainEntretien) {
         this.kmProchainEntretien = kmProchainEntretien;
     }
 
+    /**
+     * Effectue l'entretien du véhicule.
+     * Le véhicule passe temporairement en maintenance,
+     * le seuil du prochain entretien est recalculé,
+     * puis le véhicule redevient disponible.
+     */
     public void effectuerEntretien() {
         etat = EtatVehicule.EN_MAINTENANCE;
 
