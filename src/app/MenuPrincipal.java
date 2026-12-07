@@ -130,11 +130,12 @@ public class MenuPrincipal {
 
                 case 1: {
 
-                    System.out.println("Type de véhicule :");
+                    System.out.println("======TYPE DE VÉHICULE=====");
                     System.out.println("1. Voiture");
                     System.out.println("2. Moto");
                     System.out.println("3. Utilitaire");
 
+                    System.out.println("Type de véhicule :");
                     int type = Integer.parseInt(sc.nextLine());
 
                     System.out.print("Immatriculation : ");
@@ -149,6 +150,16 @@ public class MenuPrincipal {
                     System.out.print("Tarif journalier : ");
                     double tarif = Double.parseDouble(sc.nextLine());
 
+                    System.out.print("Nombre de place : ");
+                    int nombrePlace = Integer.parseInt(sc.nextLine());
+
+                    System.out.print("Type de carburant : ");
+                    String typeCarburant = sc.nextLine();
+
+                    System.out.print("Boîte automatique (true/false) : ");
+                    boolean auto =
+                            Boolean.parseBoolean(sc.nextLine());
+
                     Vehicule v = null;
 
                     switch (type) {
@@ -159,9 +170,9 @@ public class MenuPrincipal {
                                     marque,
                                     modele,
                                     tarif,
-                                    5,
-                                    "Essence",
-                                    false
+                                    nombrePlace,
+                                    typeCarburant,
+                                    auto
                             );
                             break;
 
@@ -211,10 +222,11 @@ public class MenuPrincipal {
 
                 case 2: {
 
-                    System.out.println("Type de client :");
+                    System.out.println("====== TYPE DE CLIENT =====");
                     System.out.println("1. Particulier");
                     System.out.println("2. Entreprise");
 
+                    System.out.println("Type de client :");
                     int typeClient = Integer.parseInt(sc.nextLine());
 
                     Client client = null;
@@ -236,13 +248,17 @@ public class MenuPrincipal {
                         System.out.print("Annee de Naissance : ");
                         int anneeNaissance = Integer.parseInt(sc.nextLine());
 
+                        System.out.print("Assuré depuis plus d'un an (true/false) : ");
+                        boolean estAssurePlusUnAn =
+                                Boolean.parseBoolean(sc.nextLine());
+
                         client = new Particulier(
                                 nom,
                                 prenom,
                                 permis,
                                 telephone,
                                 anneeNaissance,
-                                true
+                                estAssurePlusUnAn
                         );
 
                     } else if (typeClient == 2) {
